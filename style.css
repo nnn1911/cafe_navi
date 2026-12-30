@@ -1,0 +1,259 @@
+@charset "UTF-8";
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  background-color: #f6f6f6;
+  color: #222222;
+  line-height: 1.6;
+  padding: 40px 20px;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* ヘッダー・タイトル */
+header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+h1 {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #111111;
+}
+
+/* フィルターボタン群 */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.filter-btn {
+  background-color: #c4c4c4;
+  color: #333333;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  background-color: #b0b0b0;
+}
+
+.filter-btn.active {
+  background-color: #888888;
+  color: #ffffff;
+}
+
+/* カードグリッド（4列ベース） */
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 900px) {
+  .shop-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .shop-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 個別カード */
+.shop-card {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 20px 16px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.shop-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+}
+
+/* 写真エリア */
+.shop-image-wrapper {
+  width: 100%;
+  height: 130px;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  background-color: #fafafa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.shop-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* お店の名前 */
+.shop-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111111;
+  margin-bottom: 6px;
+}
+
+/* 一人あたりの価格 */
+.shop-price {
+  font-size: 15px;
+  font-weight: 700;
+  color: #e6005c;
+  margin-bottom: 4px;
+}
+
+.shop-price span {
+  font-size: 11px;
+  font-weight: normal;
+  color: #666666;
+}
+
+/* 福岡店舗ステータス */
+.shop-location {
+  font-size: 12px;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 10px;
+}
+
+.shop-location.no-fukuoka {
+  color: #888888;
+}
+
+/* 2行程度の感想・おすすめポイント */
+.shop-comment {
+  font-size: 12px;
+  color: #555555;
+  line-height: 1.5;
+  text-align: left;
+  width: 100%;
+  border-top: 1px solid #f0f0f0;
+  padding-top: 10px;
+  margin-top: auto;
+}
+
+/* 該当なしメッセージ */
+.empty-message {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px;
+  color: #777777;
+  font-size: 14px;
+}
+
+/* フッター */
+footer {
+  text-align: center;
+  margin-top: 48px;
+  font-size: 11px;
+  color: #444444;
+}
+/* カフェ曜日占いセクション */
+.fortune-section {
+  text-align: center;
+  margin-top: 64px;
+  padding-top: 40px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.fortune-lead {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 6px;
+}
+
+.fortune-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #111111;
+  margin-bottom: 24px;
+}
+
+.fortune-card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 28px 24px;
+  max-width: 280px;
+  margin: 0 auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.fortune-btn {
+  background-color: #444444;
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 32px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+/* 　占い */
+
+.fortune-btn:hover {
+  background-color: #333333;
+}
+
+.fortune-btn:active {
+  transform: scale(0.95);
+}
+
+.fortune-result-box {
+  width: 100%;
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+  padding: 16px 12px;
+  background-color: #ffffff;
+}
+
+.fortune-result {
+  font-size: 24px;
+  font-weight: 700;
+  color: #111111;
+  letter-spacing: 0.05em;
+}
+
+.fortune-message {
+  font-size: 12px;
+  color: #555555;
+  line-height: 1.5;
+  min-height: 2.5em;
+}
